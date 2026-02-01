@@ -1,0 +1,99 @@
+# ABOUTME: Decap CMS configuration for protocol editing
+# ABOUTME: Uses GitHub backend with Netlify Identity for auth
+
+backend:
+  name: github
+  repo: Pure-Blue-Fish/protocol-editor
+  branch: master
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+# For local development, uncomment:
+# local_backend: true
+
+media_folder: public/images
+public_folder: /images
+
+locale: he
+
+slug:
+  encoding: unicode
+  clean_accents: false
+
+collections:
+  - name: protocols
+    label: פרוטוקולים
+    label_singular: פרוטוקול
+    folder: content/protocols
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    editor:
+      preview: false
+    sortable_fields:
+      fields: [title, category]
+    view_filters:
+      - label: האכלה
+        field: category
+        pattern: feeding
+      - label: איכות מים - קרנטינה
+        field: category
+        pattern: water-quality-quarantine
+      - label: איכות מים - פיטום
+        field: category
+        pattern: water-quality-fattening
+      - label: טיפולים
+        field: category
+        pattern: treatments
+      - label: מעבדה
+        field: category
+        pattern: lab
+    fields:
+      - label: כותרת
+        name: title
+        widget: string
+        required: true
+
+      - label: קטגוריה
+        name: category
+        widget: select
+        required: true
+        options:
+          - { label: "הגעת דגים", value: "arrival" }
+          - { label: "האכלה", value: "feeding" }
+          - { label: "איכות מים - קרנטינה", value: "water-quality-quarantine" }
+          - { label: "איכות מים - פיטום", value: "water-quality-fattening" }
+          - { label: "טיפולים", value: "treatments" }
+          - { label: "פרוצדורות בריכות", value: "pool-procedures" }
+          - { label: "מעקב דגים", value: "monitoring" }
+          - { label: "פרוצדורות מיכלים", value: "tank-procedures" }
+          - { label: "העברות", value: "transfers" }
+          - { label: "מעבדה", value: "lab" }
+
+      - label: מספר פרוטוקול
+        name: protocolNumber
+        widget: string
+        required: false
+        hint: "לדוגמא: PRO.1.2.2.1"
+
+      - label: תדירות
+        name: frequency
+        widget: string
+        required: false
+        hint: "לדוגמא: 10 פעמים ביום"
+
+      - label: תוכן
+        name: body
+        widget: markdown
+        required: true
+        buttons:
+          - bold
+          - italic
+          - link
+          - heading-two
+          - heading-three
+          - bulleted-list
+          - numbered-list
+        editor_components: []
